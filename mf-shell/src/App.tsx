@@ -148,15 +148,23 @@ const Home = () => {
             </div>
           </div>
           <div className="flex-1 w-full max-w-lg relative hero-image z-10">
-            <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
-              <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=800" alt="Fresh Organic Vegetables" className="w-full h-auto object-cover aspect-square md:aspect-[4/5]" />
-            </div>
-            {/* Subtle white decorative vegetable/leaf motifs (low opacity, blurred) */}
-            <div className="absolute top-6 -left-12 -z-10 pointer-events-none">
-              <Leaf size={180} className="text-white filter blur-sm" fill="currentColor" fillOpacity={0.06} />
-            </div>
-            <div className="absolute bottom-6 -right-12 -z-10 pointer-events-none transform rotate-12">
-              <Leaf size={220} className="text-white filter blur-md" fill="currentColor" fillOpacity={0.04} />
+            {/* Blurred background image with overlay */}
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white h-[500px] md:h-[600px]">
+              <img 
+                src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=800" 
+                alt="Fresh Organic Vegetables" 
+                className="absolute inset-0 w-full h-full object-cover filter blur-xl scale-110" 
+              />
+              {/* Overlay gradient for better text visibility */}
+              <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-farm-primary-dark/60"></div>
+              {/* Content overlay */}
+              <div className="absolute inset-0 flex items-center justify-center text-center text-white p-8">
+                <div>
+                  <Leaf size={64} className="mx-auto mb-4" fill="currentColor" />
+                  <p className="text-sm font-bold tracking-widest uppercase mb-2">100% Tự Nhiên</p>
+                  <p className="text-lg md:text-xl font-serif font-bold">Sạch & An Toàn</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -218,9 +226,22 @@ const Home = () => {
           <style>{`@keyframes marqueeRTL { 0% { transform: translateX(100%);} 100% { transform: translateX(-100%);} }`}</style>
           <div className="relative overflow-hidden">
             <div style={{display: 'flex', gap: '4rem', alignItems: 'center', animation: 'marqueeRTL 18s linear infinite'}}>
-              {['VietGAP', 'GlobalGAP', 'Organic Org', 'EcoCert', 'SafeFood', 'VietGAP', 'GlobalGAP', 'Organic Org'].map((partner, i) => (
-                <div key={partner + i} className="opacity-40 hover:opacity-100 transition-opacity text-xl md:text-2xl font-serif font-black text-farm-primary-dark tracking-tighter whitespace-nowrap">
-                  {partner.toUpperCase()}
+              {[
+                { name: 'VietGAP', color: '#16a34a' },
+                { name: 'GlobalGAP', color: '#059669' },
+                { name: 'Organic Org', color: '#7c3aed' },
+                { name: 'EcoCert', color: '#0891b2' },
+                { name: 'SafeFood', color: '#dc2626' },
+                { name: 'VietGAP', color: '#16a34a' },
+                { name: 'GlobalGAP', color: '#059669' },
+                { name: 'Organic Org', color: '#7c3aed' }
+              ].map((partner, i) => (
+                <div 
+                  key={partner.name + i} 
+                  className="hover:scale-110 transition-transform text-xl md:text-2xl font-serif font-black tracking-tighter whitespace-nowrap"
+                  style={{ color: partner.color }}
+                >
+                  {partner.name.toUpperCase()}
                 </div>
               ))}
             </div>
@@ -296,9 +317,21 @@ const Header = () => {
 };
 
 const Footer = () => (
-  <footer className="bg-farm-primary-dark text-white/80 pt-20 pb-8 rounded-t-[40px] mt-20">
-    <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
-      <div className="md:col-span-5">
+  <footer className="relative text-white/80 pt-20 pb-8 rounded-t-[40px] mt-20 overflow-hidden">
+    {/* Background Pattern */}
+    <div className="absolute inset-0 bg-farm-primary-dark">
+      <div className="absolute inset-0 opacity-5" style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+        backgroundSize: '60px 60px'
+      }}></div>
+      {/* Gradient Overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-farm-primary-dark/20 to-transparent"></div>
+    </div>
+
+    {/* Content */}
+    <div className="relative z-10">
+      <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+      <div className="md:col-span-3">
         <Link to="/" className="flex items-center gap-2 mb-6">
           <Leaf size={32} className="text-white" fill="currentColor" fillOpacity={0.2} />
           <span className="font-serif font-bold text-2xl uppercase tracking-tight text-white">
@@ -323,22 +356,70 @@ const Footer = () => (
         </ul>
       </div>
 
-      <div className="md:col-span-4">
-        <h3 className="text-white font-serif text-xl mb-6">Đăng Ký Nhận Tin</h3>
-        <p className="mb-4">Nhận ngay voucher 100K cho đơn hàng đầu tiên khi đăng ký nhận bản tin.</p>
+      <div className="md:col-span-3">
+        <h3 className="text-white font-serif text-xl mb-6">Liên Hệ</h3>
+        <ul className="space-y-4 text-sm">
+          <li className="flex items-start gap-3">
+            <Phone size={18} className="text-farm-accent mt-0.5 flex-shrink-0" />
+            <a href="tel:0907635105" className="hover:text-farm-accent transition-colors">0907 635 105</a>
+          </li>
+          <li className="flex items-start gap-3">
+            <Mail size={18} className="text-farm-accent mt-0.5 flex-shrink-0" />
+            <a href="mailto:cskh@thefarmhouse.vn" className="hover:text-farm-accent transition-colors break-all">cskh@thefarmhouse.vn</a>
+          </li>
+          <li className="flex items-start gap-3">
+            <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center mt-0.5 flex-shrink-0 text-xs">📍</div>
+            <span>76 Đường số 7, Khu phố 5, Bình Trưng, TP HCM</span>
+          </li>
+          <li className="flex items-start gap-3">
+            <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center mt-0.5 flex-shrink-0 text-xs">🕐</div>
+            <span>Thứ 2 - Chủ nhật: 7:00 - 21:00</span>
+          </li>
+        </ul>
+      </div>
+
+      <div className="md:col-span-3">
+        <h3 className="text-white font-serif text-xl mb-6">Bản Đồ</h3>
+        <div className="rounded-lg overflow-hidden border-2 border-white/20 shadow-lg h-48">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.4520340990916!2d106.76832!3d10.801698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317529f9f5f5f5f5%3A0x1234567890abcdef!2s76%20Duong%20so%207%2C%20Binh%20Trung%2C%20Ho%20Chi%20Minh%20City!5e0!3m2!1svi!2svn!4v1234567890"
+            width="100%" 
+            height="100%" 
+            style={{ border: 'none' }}
+            allowFullScreen=""
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+      {/* Newsletter Section */}
+      <div className="container mx-auto px-4 py-12 border-t border-white/10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 className="text-white font-serif text-2xl mb-4">Đăng Ký Nhận Tin Tức</h3>
+          <p className="text-white/70 mb-6">Nhận ngay <span className="text-farm-accent font-bold">Voucher 100K</span> cho đơn hàng đầu tiên khi đăng ký nhận bản tin từ The Farm House.</p>
+        </div>
         <div className="flex max-w-md shadow-lg rounded-lg overflow-hidden border border-white/20">
           <input type="email" placeholder="Nhập địa chỉ email..." className="flex-1 bg-white/10 border-none px-4 py-3 outline-none text-white placeholder-white/50 focus:bg-white/20 transition-colors" />
           <button className="bg-farm-accent hover:bg-farm-accent-light text-farm-primary-dark font-bold px-6 py-3 transition-colors">Gửi</button>
         </div>
       </div>
-    </div>
-    <div className="container mx-auto px-4 py-6 border-t border-white/10 text-sm text-center md:flex justify-between items-center">
-      <p>© 2026 The Farm House. Giao diện Micro Frontend GSAP.</p>
-      <div className="flex justify-center gap-6 mt-4 md:mt-0">
-        <Link to="#" className="hover:text-white transition-colors">Bảo mật</Link>
-        <Link to="#" className="hover:text-white transition-colors">Điều khoản</Link>
-        <Link to="#" className="hover:text-white transition-colors">Sitemap</Link>
+
+      <div className="container mx-auto px-4 py-6 border-t border-white/10 text-sm text-center md:flex justify-between items-center">
+        <p>© 2026 The Farm House. Giao diện Micro Frontend GSAP.</p>
+        <div className="flex justify-center gap-6 mt-4 md:mt-0">
+          <Link to="#" className="hover:text-white transition-colors">Bảo mật</Link>
+          <Link to="#" className="hover:text-white transition-colors">Điều khoản</Link>
+          <Link to="#" className="hover:text-white transition-colors">Sitemap</Link>
+        </div>
       </div>
+    </div>
+    <div className="absolute top-10 left-10 opacity-10 animate-bounce z-0">
+      <Leaf size={64} className="text-white" fill="currentColor" />
+    </div>
+    <div className="absolute bottom-32 right-12 opacity-10 z-0">
+      <Leaf size={80} className="text-white" fill="currentColor" />
     </div>
   </footer>
 );
