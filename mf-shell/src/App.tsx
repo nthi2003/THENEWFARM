@@ -33,23 +33,23 @@ const GlobalLoading = ({ onFinished }: { onFinished: () => void }) => {
     });
 
     // Seed falling
-    tl.fromTo('.seed', 
+    tl.fromTo('.seed',
       { y: -100, opacity: 0, scale: 0.5 },
       { y: 0, opacity: 1, scale: 1, duration: 0.8, ease: 'bounce.out' }
     )
-    // Seed burying
-    .to('.seed', { y: 10, opacity: 0, duration: 0.4, ease: 'power2.in' }, '+=0.2')
-    // Sprout rising
-    .fromTo('.sprout',
-      { scaleY: 0, opacity: 0, transformOrigin: 'bottom' },
-      { scaleY: 1, opacity: 1, duration: 1, ease: 'elastic.out(1, 0.5)' }
-    )
-    // Final burst
-    .fromTo('.leaves',
-      { scale: 0, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 0.5, stagger: 0.1, ease: 'back.out(2)' },
-      '-=0.4'
-    );
+      // Seed burying
+      .to('.seed', { y: 10, opacity: 0, duration: 0.4, ease: 'power2.in' }, '+=0.2')
+      // Sprout rising
+      .fromTo('.sprout',
+        { scaleY: 0, opacity: 0, transformOrigin: 'bottom' },
+        { scaleY: 1, opacity: 1, duration: 1, ease: 'elastic.out(1, 0.5)' }
+      )
+      // Final burst
+      .fromTo('.leaves',
+        { scale: 0, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.5, stagger: 0.1, ease: 'back.out(2)' },
+        '-=0.4'
+      );
 
   }, { scope: containerRef });
 
@@ -58,10 +58,10 @@ const GlobalLoading = ({ onFinished }: { onFinished: () => void }) => {
       <div className="relative flex flex-col items-center">
         {/* The Ground */}
         <div className="absolute bottom-[-10px] w-32 h-2 bg-amber-900/10 rounded-full blur-md"></div>
-        
+
         {/* Seed */}
         <div className="seed w-4 h-5 bg-amber-800 rounded-full shadow-inner mb-2"></div>
-        
+
         {/* Sprout Structure */}
         <div className="sprout relative flex flex-col items-center">
           <div className="w-1.5 h-16 bg-green-500 rounded-full"></div>
@@ -88,17 +88,17 @@ const Home = () => {
   useGSAP(() => {
     console.log('🌟 Home Component Animation Starting...');
     const tl = gsap.timeline();
-    
+
     // Animate Badge
     tl.from('.hero-badge', { y: -20, opacity: 0, duration: 0.6, ease: 'power3.out' })
-    // Animate Title
-    .from('.hero-title', { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4')
-    // Animate Description
-    .from('.hero-desc', { y: 20, opacity: 0, duration: 0.6, ease: 'power3.out' }, '-=0.6')
-    // Animate Button
-    .from('.hero-btn', { scale: 0.9, opacity: 0, duration: 0.5, ease: 'back.out(1.7)' }, '-=0.4')
-    // Animate Image
-    .from('.hero-image', { x: 50, opacity: 0, duration: 1, ease: 'power3.out' }, '-=1');
+      // Animate Title
+      .from('.hero-title', { y: 30, opacity: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4')
+      // Animate Description
+      .from('.hero-desc', { y: 20, opacity: 0, duration: 0.6, ease: 'power3.out' }, '-=0.6')
+      // Animate Button
+      .from('.hero-btn', { scale: 0.9, opacity: 0, duration: 0.5, ease: 'back.out(1.7)' }, '-=0.4')
+      // Animate Image
+      .from('.hero-image', { x: 50, opacity: 0, duration: 1, ease: 'power3.out' }, '-=1');
 
     // Floating animation for image
     gsap.to('.hero-image img', {
@@ -116,11 +116,12 @@ const Home = () => {
       const obj = { val: 0 };
       gsap.to(obj, {
         val: target,
-        duration: 2.2,
-        delay: 0.6,
-        ease: 'power1.out',
+        duration: 2.5,
+        delay: 0.4,
+        ease: 'power2.out',
         onUpdate: () => {
-          el.innerText = Math.floor(obj.val).toLocaleString();
+          // Add + sign and format with dot/comma
+          el.innerText = Math.floor(obj.val).toLocaleString('vi-VN') + '+';
         }
       });
     });
@@ -129,93 +130,175 @@ const Home = () => {
 
   return (
     <>
-      <div ref={containerRef} className="bg-farm-sand min-h-[600px] flex items-center overflow-hidden">
-        <div className="container mx-auto px-4 py-20 flex flex-col-reverse md:flex-row items-center gap-12">
-          <div className="flex-1 text-center md:text-left z-10">
-            <div className="hero-badge inline-flex items-center gap-2 bg-white/60 px-4 py-2 rounded-full text-farm-primary font-semibold mb-6 shadow-sm">
-              <Leaf size={18} /> <span className="text-sm">100% Thuần Tự Nhiên</span>
-            </div>
-            <h1 className="hero-title text-5xl md:text-6xl font-bold mb-6 text-farm-primary-dark leading-tight">
-              Nông Sản Sạch <br/> Cho Cuộc Sống Khoẻ
+      <div ref={containerRef} className="relative min-h-[700px] flex items-center overflow-hidden">
+        <div className="absolute inset-0 z-0 scale-105">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover filter brightness-[0.7] contrast-[1.1]"
+          >
+            <source src="https://cdn.pixabay.com/video/2021/03/20/68435-528670701_large.mp4" type="video/mp4" />
+          </video>
+          {/* Multi-layer Overlays for Deep Cinematic Feel */}
+          <div className="absolute inset-0 bg-gradient-to-r from-farm-primary-dark/80 via-farm-primary-dark/40 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-farm-primary-dark/60 via-transparent to-black/20"></div>
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_50%,_transparent_0%,_rgba(0,0,0,0.4)_100%)]"></div>
+          {/* Texture Overlay */}
+          <div className="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/felt.png')]"></div>
+        </div>
+
+        <div className="container mx-auto px-4 py-24 flex flex-col md:flex-row items-center gap-16 relative z-10">
+          <div className="flex-1 text-center md:text-left">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              className="hero-badge inline-flex items-center gap-2 bg-farm-accent/90 backdrop-blur-md px-5 py-2.5 rounded-full text-farm-primary-dark font-bold mb-8 shadow-2xl"
+            >
+              <Leaf size={18} fill="currentColor" /> <span className="text-sm tracking-wide">100% Thuần Tự Nhiên</span>
+            </motion.div>
+
+            <h1 className="hero-title text-6xl md:text-7xl font-bold mb-8 text-white leading-[1.1] drop-shadow-2xl">
+              Nông Sản Sạch <br />
+              <span className="text-farm-accent">Cho Cuộc Sống Khoẻ</span>
             </h1>
-            <p className="hero-desc text-lg text-gray-600 mb-8 max-w-xl mx-auto md:mx-0">
-              Khám phá bộ sưu tập nông sản đạt chuẩn VietGAP và GlobalGAP, mang trọn hương vị tươi mới từ những nông trại xanh đến bàn ăn gia đình bạn.
+
+            <p className="hero-desc text-xl text-white/90 mb-10 max-w-xl mx-auto md:mx-0 leading-relaxed font-medium">
+              Khám phá bộ sưu tập nông sản đạt chuẩn VietGAP và GlobalGAP, mang trọn hương vị tươi mới từ những nông trại xanh Việt Nam đến bàn ăn gia đình bạn.
             </p>
-            <div className="hero-btn">
-              <Link to="/products" className="inline-flex items-center gap-2 bg-farm-primary hover:bg-farm-primary-dark text-white px-8 py-4 rounded-lg font-semibold transition-colors duration-300 shadow-lg shadow-farm-primary/30">
-                Khám Phá Ngay <ChevronRight size={20} />
+
+            <div className="hero-btn flex flex-wrap gap-4 justify-center md:justify-start">
+              <Link to="/products" className="inline-flex items-center gap-2 bg-farm-primary hover:bg-white hover:text-farm-primary-dark text-white px-10 py-5 rounded-2xl font-bold transition-all duration-300 shadow-[0_20px_40px_rgba(22,163,74,0.4)] hover:-translate-y-1">
+                Khám Phá Ngay <ChevronRight size={22} />
               </Link>
+              <button className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 text-white px-10 py-5 rounded-2xl font-bold transition-all duration-300">
+                Tìm Hiểu Quy Trình
+              </button>
             </div>
           </div>
-          <div className="flex-1 w-full max-w-lg relative hero-image z-10">
-            {/* Blurred background image with overlay */}
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white h-[500px] md:h-[600px]">
-              <img 
-                src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=800" 
-                alt="Fresh Organic Vegetables" 
-                className="absolute inset-0 w-full h-full object-cover filter blur-xl scale-110" 
-              />
-              {/* Overlay gradient for better text visibility */}
-              <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-farm-primary-dark/60"></div>
-              {/* Content overlay */}
-              <div className="absolute inset-0 flex items-center justify-center text-center text-white p-8">
-                <div>
-                  <Leaf size={64} className="mx-auto mb-4" fill="currentColor" />
-                  <p className="text-sm font-bold tracking-widest uppercase mb-2">100% Tự Nhiên</p>
-                  <p className="text-lg md:text-xl font-serif font-bold">Sạch & An Toàn</p>
+
+          <div className="flex-1 w-full max-w-lg relative hero-image group hidden lg:block">
+            {/* Floating Glassmorphism Hero Element */}
+            <div className="relative rounded-[40px] overflow-hidden backdrop-blur-xl bg-white/5 border border-white/10 p-1 bg-gradient-to-br from-white/20 to-transparent shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-700">
+              <div className="absolute inset-0 bg-gradient-to-tr from-farm-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+
+              <div className="relative rounded-[36px] overflow-hidden h-[500px] border border-white/10">
+                <img
+                  src="https://images.unsplash.com/photo-1615485290382-441e4d0c9cb5?auto=format&fit=crop&q=80&w=1000"
+                  alt="Premium Produce"
+                  className="w-full h-full object-cover"
+                />
+
+                {/* Floating Stats or Badges inside the glass frame */}
+                <div className="absolute top-6 right-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+                    <Leaf size={24} />
+                  </div>
+                  <div>
+                    <p className="text-[10px] text-gray-500 uppercase font-bold">Chứng nhận</p>
+                    <p className="text-sm font-bold text-gray-800">VietGAP</p>
+                  </div>
+                </div>
+
+                <div className="absolute bottom-6 left-6 bg-farm-primary-dark/80 backdrop-blur-lg p-6 rounded-3xl border border-white/10 text-white max-w-[240px]">
+                  <p className="text-2xl font-bold mb-1">99%</p>
+                  <p className="text-xs opacity-80 leading-relaxed font-medium">Khách hàng hài lòng với chất lượng rau củ tươi trong ngày.</p>
                 </div>
               </div>
             </div>
+
+            {/* Decorative Orbs */}
+            <div className="absolute -top-12 -left-12 w-32 h-32 bg-farm-accent/30 rounded-full blur-[60px] animate-pulse"></div>
+            <div className="absolute -bottom-12 -right-12 w-48 h-48 bg-farm-primary/30 rounded-full blur-[80px]"></div>
           </div>
         </div>
       </div>
 
-      {/* Operations + Stats Section */}
-      <div className="bg-white py-16 border-b border-gray-100">
-        <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-          <div className="md:col-span-2">
-            <h3 className="text-2xl font-serif font-bold text-farm-primary-dark mb-4">Quy Trình Vận Hành</h3>
-            <ol className="space-y-4 text-gray-700">
-              <li className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-farm-accent text-farm-primary-dark flex items-center justify-center font-bold">1</div>
-                <div>
-                  <div className="font-semibold">Thu Hoạch Tươi Ngay Tại Vườn</div>
-                  <div className="text-sm">Sản phẩm được thu hoạch theo đơn đặt hàng và kiểm soát chất lượng chặt chẽ.</div>
-                </div>
-              </li>
-              <li className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-farm-accent text-farm-primary-dark flex items-center justify-center font-bold">2</div>
-                <div>
-                  <div className="font-semibold">Kiểm Định & Đóng Gói</div>
-                  <div className="text-sm">Quy trình kiểm định đảm bảo tiêu chuẩn VietGAP trước khi đóng gói.</div>
-                </div>
-              </li>
-              <li className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-farm-accent text-farm-primary-dark flex items-center justify-center font-bold">3</div>
-                <div>
-                  <div className="font-semibold">Giao Hàng Nhanh & Theo Yêu Cầu</div>
-                  <div className="text-sm">Hệ thống phân phối tối ưu giúp giữ trọn độ tươi cho sản phẩm.</div>
-                </div>
-              </li>
-            </ol>
+      {/* Operations Section - Real-world authentic layout */}
+      <div className="bg-[#fdfbf7] py-24 relative overflow-hidden">
+        {/* Background texture for a less "flat" look */}
+        <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: `url('https://www.transparenttextures.com/patterns/sandpaper.png')` }}></div>
+        
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center mb-20">
+            <h3 className="text-4xl font-serif font-black text-farm-primary-dark mb-4 tracking-tight uppercase">Quy Trình Thực Tế</h3>
+            <p className="text-gray-500 font-serif italic">Từ mảnh vườn tâm huyết đến bàn ăn ấm cúng</p>
+            <div className="w-20 h-1 bg-farm-accent mx-auto mt-6 rounded-full"></div>
           </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-16 relative">
+            {/* Organic Connecting Line (Vine style) */}
+            <div className="hidden md:block absolute top-[80px] left-[15%] w-[70%] h-12 border-t-2 border-dashed border-farm-primary/20 rounded-[100%] -z-10"></div>
+            
+            {[
+              { 
+                step: '01', 
+                title: 'Hái Tươi Tại Vườn', 
+                desc: 'Đôi bàn tay người nông dân tỉ mỉ lựa chọn những sản phẩm đạt độ chín hoàn hảo nhất.',
+                img: 'https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&q=80&w=400'
+              },
+              { 
+                step: '02', 
+                title: 'Kiểm Định Từng Gốc', 
+                desc: 'Sản phẩm được làm sạch tự nhiên và kiểm tra chuẩn VietGAP trước khi đóng vào thùng gỗ.',
+                img: 'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=400'
+              },
+              { 
+                step: '03', 
+                title: 'Giao Hàng Tận Tâm', 
+                desc: 'Đội ngũ giao hàng hiểu rõ giá trị của sự tươi ngon, vận chuyển nhanh nhất có thể.',
+                img: 'https://images.unsplash.com/photo-1580674285054-91321ca67ca8?auto=format&fit=crop&q=80&w=400'
+              }
+            ].map((item, index) => (
+              <div key={index} className="flex flex-col items-center text-center group">
+                <div className="relative mb-8">
+                  {/* Photo Circle with Organic Border */}
+                  <div className="w-40 h-40 rounded-[2rem] rotate-3 group-hover:rotate-0 overflow-hidden border-4 border-white shadow-2xl transition-all duration-700">
+                    <img src={item.img} alt={item.title} className="w-full h-full object-cover scale-110 group-hover:scale-100 transition-transform duration-700" />
+                  </div>
+                  {/* Step Badge */}
+                  <div className="absolute -top-4 -right-4 w-12 h-12 rounded-full bg-farm-accent text-farm-primary-dark flex items-center justify-center font-black text-lg shadow-lg border-2 border-white transform -rotate-12 group-hover:rotate-0 transition-transform">
+                    {item.step}
+                  </div>
+                </div>
+                <h4 className="text-xl font-serif font-black text-farm-primary-dark mb-4 tracking-wide">{item.title}</h4>
+                <p className="text-gray-600 max-w-[300px] text-sm leading-relaxed font-medium">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
 
-          <div className="md:col-span-1 bg-farm-sand rounded-2xl p-6 shadow-md">
-            <h4 className="text-sm text-gray-500 uppercase tracking-wide mb-4">Con Số Nổi Bật</h4>
-            <div className="grid grid-cols-1 gap-4">
-              <div className="flex justify-between items-center">
-                <div className="text-sm text-gray-600">Khách Hàng Hiện Tại</div>
-                <div className="text-2xl font-bold text-farm-primary-dark stat-number" data-target="12543">0</div>
+      {/* High-Impact Stats Section with Vegetable Background */}
+      <div className="relative py-32 overflow-hidden group">
+        {/* Background Image with Parallax-like effect */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&q=80&w=2000" 
+            alt="Fresh Organic Tomatoes" 
+            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-farm-primary-dark/85 backdrop-blur-[2px]"></div>
+          {/* Organic noise overlay */}
+          <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ backgroundImage: `url('https://www.transparenttextures.com/patterns/carbon-fibre.png')` }}></div>
+        </div>
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            {[
+              { label: 'Khách Hàng Hiện Tại', target: '12543', sub: 'Hộ gia đình đồng hành' },
+              { label: 'Đơn Hàng / Tháng', target: '784', sub: 'Tươi ngon mỗi ngày' },
+              { label: 'Đối Tác Nông Trại', target: '32', sub: 'Mô hình liên kết sạch' }
+            ].map((stat, i) => (
+              <div key={i} className="bg-white/5 backdrop-blur-md border border-white/10 p-10 rounded-[2.5rem] text-center transform transition-all duration-500 hover:-translate-y-2 hover:bg-white/15">
+                <p className="text-farm-accent text-xs font-black uppercase tracking-[0.3em] mb-6">{stat.label}</p>
+                <div className="text-6xl font-black text-white mb-2 stat-number tabular-nums tracking-tighter" data-target={stat.target}>0</div>
+                <div className="w-16 h-1 bg-farm-accent/40 mx-auto rounded-full mb-6"></div>
+                <p className="text-white/50 text-[10px] uppercase tracking-widest font-bold">{stat.sub}</p>
               </div>
-              <div className="flex justify-between items-center">
-                <div className="text-sm text-gray-600">Đơn Hàng / Tháng</div>
-                <div className="text-2xl font-bold text-farm-primary-dark stat-number" data-target="784">0</div>
-              </div>
-              <div className="flex justify-between items-center">
-                <div className="text-sm text-gray-600">Đối Tác Nông Trại</div>
-                <div className="text-2xl font-bold text-farm-primary-dark stat-number" data-target="32">0</div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
@@ -225,7 +308,7 @@ const Home = () => {
         <div className="container mx-auto px-4">
           <style>{`@keyframes marqueeRTL { 0% { transform: translateX(100%);} 100% { transform: translateX(-100%);} }`}</style>
           <div className="relative overflow-hidden">
-            <div style={{display: 'flex', gap: '4rem', alignItems: 'center', animation: 'marqueeRTL 18s linear infinite'}}>
+            <div style={{ display: 'flex', gap: '4rem', alignItems: 'center', animation: 'marqueeRTL 18s linear infinite' }}>
               {[
                 { name: 'VietGAP', color: '#16a34a' },
                 { name: 'GlobalGAP', color: '#059669' },
@@ -236,8 +319,8 @@ const Home = () => {
                 { name: 'GlobalGAP', color: '#059669' },
                 { name: 'Organic Org', color: '#7c3aed' }
               ].map((partner, i) => (
-                <div 
-                  key={partner.name + i} 
+                <div
+                  key={partner.name + i}
                   className="hover:scale-110 transition-transform text-xl md:text-2xl font-serif font-black tracking-tighter whitespace-nowrap"
                   style={{ color: partner.color }}
                 >
@@ -260,8 +343,8 @@ const Header = () => {
       <div className="bg-farm-primary-dark text-white/90 text-xs py-2 hidden md:block">
         <div className="container mx-auto px-4 flex justify-between">
           <div className="flex gap-6">
-            <span className="flex items-center gap-2"><Phone size={14}/> Hotline: 1900 6868</span>
-            <span className="flex items-center gap-2"><Mail size={14}/> hotro@thefarmhouse.vn</span>
+            <span className="flex items-center gap-2"><Phone size={14} /> Hotline: 1900 6868</span>
+            <span className="flex items-center gap-2"><Mail size={14} /> hotro@thefarmhouse.vn</span>
           </div>
           <div>Giao hàng miễn phí cho đơn từ 500.000đ</div>
         </div>
@@ -287,12 +370,11 @@ const Header = () => {
           ].map(item => {
             const isActive = location.pathname === item.path || (item.path !== '/' && location.pathname.startsWith(item.path));
             return (
-              <Link 
-                key={item.path} 
-                to={item.path} 
-                className={`font-medium text-sm transition-colors relative py-2 ${
-                  isActive ? 'text-farm-primary font-bold' : 'text-gray-700 hover:text-farm-primary'
-                }`}
+              <Link
+                key={item.path}
+                to={item.path}
+                className={`font-medium text-sm transition-colors relative py-2 ${isActive ? 'text-farm-primary font-bold' : 'text-gray-700 hover:text-farm-primary'
+                  }`}
               >
                 {item.label}
                 {isActive && (
@@ -331,68 +413,68 @@ const Footer = () => (
     {/* Content */}
     <div className="relative z-10">
       <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
-      <div className="md:col-span-3">
-        <Link to="/" className="flex items-center gap-2 mb-6">
-          <Leaf size={32} className="text-white" fill="currentColor" fillOpacity={0.2} />
-          <span className="font-serif font-bold text-2xl uppercase tracking-tight text-white">
-            The Farm
-          </span>
-        </Link>
-        <p className="mb-6 max-w-sm leading-relaxed">Tiên phong mang đến hệ sinh thái thực phẩm sạch, minh bạch nguồn gốc và tốt cho sức khoẻ gia đình bạn.</p>
-        <div className="flex gap-4">
-          <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-farm-accent transition-colors cursor-pointer text-sm font-bold shadow-lg">Fb</div>
-          <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-farm-accent transition-colors cursor-pointer text-sm font-bold shadow-lg">Ig</div>
-          <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-farm-accent transition-colors cursor-pointer text-sm font-bold shadow-lg">Yt</div>
+        <div className="md:col-span-3">
+          <Link to="/" className="flex items-center gap-2 mb-6">
+            <Leaf size={32} className="text-white" fill="currentColor" fillOpacity={0.2} />
+            <span className="font-serif font-bold text-2xl uppercase tracking-tight text-white">
+              The Farm
+            </span>
+          </Link>
+          <p className="mb-6 max-w-sm leading-relaxed">Tiên phong mang đến hệ sinh thái thực phẩm sạch, minh bạch nguồn gốc và tốt cho sức khoẻ gia đình bạn.</p>
+          <div className="flex gap-4">
+            <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-farm-accent transition-colors cursor-pointer text-sm font-bold shadow-lg">Fb</div>
+            <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-farm-accent transition-colors cursor-pointer text-sm font-bold shadow-lg">Ig</div>
+            <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-farm-accent transition-colors cursor-pointer text-sm font-bold shadow-lg">Yt</div>
+          </div>
+        </div>
+
+        <div className="md:col-span-3">
+          <h3 className="text-white font-serif text-xl mb-6">Sản Phẩm</h3>
+          <ul className="space-y-3">
+            <li><Link to="#" className="hover:text-farm-accent hover:translate-x-1 inline-block transition-transform">Rau củ hữu cơ</Link></li>
+            <li><Link to="#" className="hover:text-farm-accent hover:translate-x-1 inline-block transition-transform">Trái cây theo mùa</Link></li>
+            <li><Link to="#" className="hover:text-farm-accent hover:translate-x-1 inline-block transition-transform">Gia vị tự nhiên</Link></li>
+            <li><Link to="#" className="hover:text-farm-accent hover:translate-x-1 inline-block transition-transform">Sản phẩm chế biến</Link></li>
+          </ul>
+        </div>
+
+        <div className="md:col-span-3">
+          <h3 className="text-white font-serif text-xl mb-6">Liên Hệ</h3>
+          <ul className="space-y-4 text-sm">
+            <li className="flex items-start gap-3">
+              <Phone size={18} className="text-farm-accent mt-0.5 flex-shrink-0" />
+              <a href="tel:0907635105" className="hover:text-farm-accent transition-colors">0907 635 105</a>
+            </li>
+            <li className="flex items-start gap-3">
+              <Mail size={18} className="text-farm-accent mt-0.5 flex-shrink-0" />
+              <a href="mailto:cskh@thefarmhouse.vn" className="hover:text-farm-accent transition-colors break-all">cskh@thefarmhouse.vn</a>
+            </li>
+            <li className="flex items-start gap-3">
+              <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center mt-0.5 flex-shrink-0 text-xs">📍</div>
+              <span>76 Đường số 7, Khu phố 5, Bình Trưng, TP HCM</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center mt-0.5 flex-shrink-0 text-xs">🕐</div>
+              <span>Thứ 2 - Chủ nhật: 7:00 - 21:00</span>
+            </li>
+          </ul>
+        </div>
+
+        <div className="md:col-span-3">
+          <h3 className="text-white font-serif text-xl mb-6">Bản Đồ</h3>
+          <div className="rounded-lg overflow-hidden border-2 border-white/20 shadow-lg h-48">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.4520340990916!2d106.76832!3d10.801698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317529f9f5f5f5f5%3A0x1234567890abcdef!2s76%20Duong%20so%207%2C%20Binh%20Trung%2C%20Ho%20Chi%20Minh%20City!5e0!3m2!1svi!2svn!4v1234567890"
+              width="100%"
+              height="100%"
+              style={{ border: 'none' }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
         </div>
       </div>
-      
-      <div className="md:col-span-3">
-        <h3 className="text-white font-serif text-xl mb-6">Sản Phẩm</h3>
-        <ul className="space-y-3">
-          <li><Link to="#" className="hover:text-farm-accent hover:translate-x-1 inline-block transition-transform">Rau củ hữu cơ</Link></li>
-          <li><Link to="#" className="hover:text-farm-accent hover:translate-x-1 inline-block transition-transform">Trái cây theo mùa</Link></li>
-          <li><Link to="#" className="hover:text-farm-accent hover:translate-x-1 inline-block transition-transform">Gia vị tự nhiên</Link></li>
-          <li><Link to="#" className="hover:text-farm-accent hover:translate-x-1 inline-block transition-transform">Sản phẩm chế biến</Link></li>
-        </ul>
-      </div>
-
-      <div className="md:col-span-3">
-        <h3 className="text-white font-serif text-xl mb-6">Liên Hệ</h3>
-        <ul className="space-y-4 text-sm">
-          <li className="flex items-start gap-3">
-            <Phone size={18} className="text-farm-accent mt-0.5 flex-shrink-0" />
-            <a href="tel:0907635105" className="hover:text-farm-accent transition-colors">0907 635 105</a>
-          </li>
-          <li className="flex items-start gap-3">
-            <Mail size={18} className="text-farm-accent mt-0.5 flex-shrink-0" />
-            <a href="mailto:cskh@thefarmhouse.vn" className="hover:text-farm-accent transition-colors break-all">cskh@thefarmhouse.vn</a>
-          </li>
-          <li className="flex items-start gap-3">
-            <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center mt-0.5 flex-shrink-0 text-xs">📍</div>
-            <span>76 Đường số 7, Khu phố 5, Bình Trưng, TP HCM</span>
-          </li>
-          <li className="flex items-start gap-3">
-            <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center mt-0.5 flex-shrink-0 text-xs">🕐</div>
-            <span>Thứ 2 - Chủ nhật: 7:00 - 21:00</span>
-          </li>
-        </ul>
-      </div>
-
-      <div className="md:col-span-3">
-        <h3 className="text-white font-serif text-xl mb-6">Bản Đồ</h3>
-        <div className="rounded-lg overflow-hidden border-2 border-white/20 shadow-lg h-48">
-          <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.4520340990916!2d106.76832!3d10.801698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317529f9f5f5f5f5%3A0x1234567890abcdef!2s76%20Duong%20so%207%2C%20Binh%20Trung%2C%20Ho%20Chi%20Minh%20City!5e0!3m2!1svi!2svn!4v1234567890"
-            width="100%" 
-            height="100%" 
-            style={{ border: 'none' }}
-            allowFullScreen=""
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
-      </div>
-    </div>
 
       {/* Newsletter Section */}
       <div className="container mx-auto px-4 py-12 border-t border-white/10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
@@ -439,7 +521,7 @@ const App = () => {
           <title>The Farm House | Tinh Hoa Nông Sản Việt</title>
           <meta name="description" content="Trải nghiệm mua sắm nông sản sạch, đạt chuẩn VietGAP với hệ thống giao diện Micro Frontend chuyên nghiệp." />
         </Helmet>
-        
+
         {/* Click listener wrapper */}
         <div onClick={(e) => {
           if ((e.target as HTMLElement).closest('.btn-auth-trigger')) setIsAuthOpen(true);
@@ -472,7 +554,7 @@ const App = () => {
         </main>
 
         <Footer />
-        
+
         <Suspense fallback={null}>
           <AuthModal isOpen={isAuthOpen} onClose={() => setIsAuthOpen(false)} />
           <CartDrawer />

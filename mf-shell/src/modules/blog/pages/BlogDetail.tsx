@@ -83,35 +83,38 @@ const BLOG_DATA: Record<string, BlogPost> = {
 const BlogDetail = () => {
   const { slug } = useParams<{ slug: string }>();
   const post = slug ? BLOG_DATA[slug] : null;
+  const [scrollProgress, setScrollProgress] = React.useState(0);
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = (window.scrollY / totalHeight) * 100;
+      setScrollProgress(progress);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useGSAP(() => {
-    gsap.from('.blog-detail-hero', {
-      y: 30,
+    gsap.from('.blog-header-content', {
+      y: 100,
       opacity: 0,
-      duration: 0.8,
-      ease: 'power3.out'
+      duration: 1.2,
+      ease: 'power4.out'
     });
 
-    gsap.from('.blog-detail-content', {
-      y: 20,
+    gsap.from('.blog-main-img', {
+      scale: 1.1,
       opacity: 0,
-      duration: 0.6,
-      delay: 0.2,
-      ease: 'power3.out'
+      duration: 1.5,
+      ease: 'power2.out'
     });
-  }, []);
+  }, { dependencies: [slug] });
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-gray-50">
-        <Breadcrumb items={[
-          { label: 'Trong chủ', path: '/' },
-          { label: 'Tin Tức', path: '/blogs' },
-          { label: 'Bài viết không tìm thấy' }
-        ]} />
-        <div className="container mx-auto px-4 py-20 text-center">
-          <p className="text-gray-500 text-lg">Bài viết không tìm thấy</p>
-        </div>
+      <div className="min-h-screen bg-[#fdfbf7] flex items-center justify-center font-serif text-2xl text-gray-400 italic">
+        Đang tìm hạt mầm tri thức...
       </div>
     );
   }
@@ -123,79 +126,125 @@ const BlogDetail = () => {
         <meta name="description" content={post.excerpt} />
       </Helmet>
 
-      <Breadcrumb items={[
-        { label: 'Trong chủ', path: '/' },
-        { label: 'Tin Tức', path: '/blogs' },
-        { label: post.title }
-      ]} />
+      {/* Reading Progress Bar */}
+      <div 
+        className="fixed top-20 left-0 h-1 bg-farm-accent z-[60] transition-all duration-100 ease-out"
+        style={{ width: `${scrollProgress}%` }}
+      />
 
-      <div className="bg-gray-50 min-h-screen pb-20">
-        {/* Hero Image */}
-        <div className="blog-detail-hero relative h-[400px] md:h-[500px] overflow-hidden">
+      <div className="bg-[#fcfaf6] min-h-screen pb-32">
+        {/* Cinematic Header */}
+        <div className="relative h-[80vh] min-h-[600px] overflow-hidden">
           <img
             src={post.image}
             alt={post.title}
-            className="w-full h-full object-cover"
+            className="blog-main-img w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-black/30"></div>
-        </div>
-
-        {/* Content */}
-        <div className="container mx-auto px-4 max-w-3xl -mt-24 relative z-10">
-          <article className="blog-detail-content bg-white rounded-2xl shadow-lg p-8 md:p-12">
-            {/* Header */}
-            <header className="mb-8 pb-8 border-b border-gray-100">
-              <h1 className="text-4xl md:text-5xl font-serif font-bold text-farm-primary-dark mb-4">
-                {post.title}
-              </h1>
-
-              <div className="flex flex-col md:flex-row md:items-center gap-4 text-gray-600 text-sm font-medium">
-                <div className="flex items-center gap-2">
-                  <Calendar size={16} className="text-farm-primary" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#fcfaf6] via-black/20 to-black/40"></div>
+          
+          <div className="absolute inset-0 flex flex-col justify-end pb-24">
+            <div className="container mx-auto px-4">
+              <div className="blog-header-content max-w-4xl mx-auto">
+                <div className="flex items-center gap-4 text-white/80 mb-6 font-bold tracking-[0.2em] uppercase text-xs">
+                  <span className="bg-farm-accent text-farm-primary-dark px-3 py-1 rounded-full uppercase">Kiến Thức</span>
+                  <div className="w-12 h-px bg-white/30"></div>
                   <span>{post.date}</span>
                 </div>
-                {post.author && (
-                  <div className="flex items-center gap-2">
-                    <User size={16} className="text-farm-primary" />
-                    <span>{post.author}</span>
-                  </div>
-                )}
-                {post.readTime && (
-                  <div className="flex items-center gap-2">
-                    <span>⏱️ {post.readTime} phút đọc</span>
-                  </div>
-                )}
+                <h1 className="text-5xl md:text-7xl font-serif font-black text-white mb-8 leading-[1.1] drop-shadow-xl">
+                  {post.title}
+                </h1>
+                <p className="text-xl md:text-2xl text-white/90 font-medium italic max-w-2xl leading-relaxed">
+                  "{post.excerpt}"
+                </p>
               </div>
-            </header>
-
-            {/* Content Body */}
-            <div className="prose prose-lg max-w-none mb-12">
-              <div
-                dangerouslySetInnerHTML={{ __html: post.content }}
-                className="space-y-6 text-gray-700 leading-relaxed"
-              />
             </div>
+          </div>
+        </div>
 
-            {/* Action Buttons */}
-            <div className="pt-8 border-t border-gray-100 flex items-center gap-4">
-              <button className="flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors font-medium text-farm-primary-dark">
-                <Heart size={20} /> Yêu thích
-              </button>
-              <button className="flex items-center gap-2 px-6 py-3 rounded-lg border border-gray-200 hover:bg-gray-50 transition-colors font-medium text-farm-primary-dark">
-                <Share2 size={20} /> Chia sẻ
-              </button>
+        {/* Content Wrapper */}
+        <div className="container mx-auto px-4 -mt-16 relative z-20">
+          <div className="flex flex-col lg:flex-row gap-12 max-w-6xl mx-auto">
+            
+            {/* Sidebar / Reading Info */}
+            <aside className="lg:w-1/4">
+              <div className="sticky top-32 space-y-8">
+                <div className="bg-white p-8 rounded-[2rem] shadow-xl shadow-farm-primary/5 border border-farm-sand">
+                  <div className="flex items-center gap-4 mb-6">
+                    <div className="w-12 h-12 rounded-full bg-farm-sand flex items-center justify-center text-farm-primary">
+                      <User size={24} />
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase font-black text-gray-400 tracking-widest">Tác giả</p>
+                      <p className="text-sm font-bold text-farm-primary-dark">{post.author}</p>
+                    </div>
+                  </div>
+                  <div className="space-y-4 pt-6 border-t border-gray-100">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-gray-500">Thời gian đọc</span>
+                      <span className="font-bold text-farm-primary-dark">{post.readTime} phút</span>
+                    </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-gray-500">Chủ đề</span>
+                      <span className="font-bold text-farm-primary-dark">Hữu cơ</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-3">
+                  <button className="flex items-center justify-center gap-3 w-full py-4 rounded-2xl bg-white border border-gray-100 hover:border-farm-accent hover:text-farm-primary transition-all duration-300 font-bold text-sm shadow-sm group">
+                    <Heart size={20} className="group-hover:fill-current" /> Lưu Lại
+                  </button>
+                  <button className="flex items-center justify-center gap-3 w-full py-4 rounded-2xl bg-white border border-gray-100 hover:border-farm-accent hover:text-farm-primary transition-all duration-300 font-bold text-sm shadow-sm">
+                    <Share2 size={20} /> Chia Sẻ
+                  </button>
+                </div>
+              </div>
+            </aside>
+
+            {/* Main Article Content */}
+            <article className="lg:w-3/4 bg-white p-8 md:p-16 rounded-[3rem] shadow-2xl shadow-farm-primary/5 border border-farm-sand relative">
+               {/* Decorative Leaf Drop */}
+               <div className="absolute top-10 right-10 opacity-5">
+                 <Leaf size={120} className="text-farm-primary" fill="currentColor" />
+               </div>
+
+               <div className="prose prose-xl prose-stone max-w-none">
+                  <div 
+                    dangerouslySetInnerHTML={{ __html: post.content }} 
+                    className="blog-main-body leading-[1.8] text-[#334155] font-medium"
+                  />
+               </div>
+
+               {/* Footer of article */}
+               <div className="mt-20 pt-10 border-t border-gray-100 flex flex-col md:flex-row items-center justify-between gap-6">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold uppercase tracking-widest text-gray-400">Từ khoá:</span>
+                    <div className="flex gap-2">
+                      {['#HữuCơ', '#SứcKhoẻ', '#NôngSảnSạch'].map(tag => (
+                        <span key={tag} className="text-sm font-bold text-farm-primary">{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <p className="text-sm italic text-gray-400">Hãy lan toả tri thức nông nghiệp sạch...</p>
+                  </div>
+               </div>
+            </article>
+          </div>
+
+          {/* Related CTA */}
+          <div className="mt-24 bg-farm-primary-dark rounded-[4rem] p-12 md:p-20 relative overflow-hidden text-center text-white">
+            <div className="absolute inset-0 opacity-10" style={{ backgroundImage: `url('https://www.transparenttextures.com/patterns/carbon-fibre.png')` }}></div>
+            <div className="relative z-10">
+              <h2 className="text-4xl md:text-5xl font-serif font-black mb-6 italic text-white leading-tight">Gieo mầm sức khoẻ cho gia đình bạn?</h2>
+              <p className="text-lg md:text-xl text-white/70 mb-10 max-w-2xl mx-auto">Mỗi lựa chọn thực phẩm hôm nay là một bước tiến cho tương lai vững bền ngày mai.</p>
+              <a 
+                href="/products" 
+                className="inline-block bg-farm-accent hover:bg-white text-farm-primary-dark px-12 py-5 rounded-2xl font-black text-lg transition-all transform hover:-translate-y-2 shadow-2xl"
+              >
+                MUA SẮM NGAY
+              </a>
             </div>
-          </article>
-
-          {/* Related Posts CTA */}
-          <div className="mt-16 text-center">
-            <p className="text-gray-600 mb-6">Bạn muốn tìm hiểu thêm về nông sản sạch?</p>
-            <a
-              href="/blogs"
-              className="inline-block bg-farm-primary hover:bg-farm-primary-dark text-white font-bold px-8 py-4 rounded-xl transition-colors shadow-lg shadow-farm-primary/30"
-            >
-              Xem thêm bài viết
-            </a>
           </div>
         </div>
       </div>
