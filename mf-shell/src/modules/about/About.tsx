@@ -131,7 +131,7 @@ const About = () => {
                 <div className="rounded-2xl overflow-hidden shadow-xl h-[500px]">
                   <img 
                     src="https://images.unsplash.com/photo-1488459716781-6918f33fc205?auto=format&fit=crop&q=80&w=800" 
-                    alt="Rau cu taze" 
+                    alt="Rau củ tươi sạch tại The Farm House" 
                     className="w-full h-full object-cover"
                   />
                 </div>

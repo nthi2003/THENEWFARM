@@ -7,39 +7,41 @@ import ProductDetail from './pages/ProductDetail';
 import Breadcrumb from '../../shared/components/Breadcrumb';
 
 // Dummy API
-const fetchProducts = async (): Promise<Product[]> => {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      resolve([
-        { id: '1', name: 'Bó Rau Cải Thìa Hữu Cơ', price: 25000, image: 'https://images.unsplash.com/photo-1601493700685-3037eb94cfb1?auto=format&fit=crop&q=80&w=600', category: 'Rau Ăn Lá', rating: 4.8, isNew: true },
-        { id: '2', name: 'Cà Chua Cherry Đà Lạt', price: 45000, image: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&q=80&w=600', category: 'Quả', rating: 5.0 },
-        { id: '3', name: 'Khoai Tây Vàng Sạch', price: 30000, image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&q=80&w=600', category: 'Củ', rating: 4.5 },
-        { id: '4', name: 'Bắp Cải Sú Trái Tim', price: 35000, image: 'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&q=80&w=600', category: 'Organic', rating: 4.9, isNew: true },
-        { id: '5', name: 'Hành Tây Đà Lạt', price: 28000, image: 'https://images.unsplash.com/photo-1550828520-4cb496926fc9?auto=format&fit=crop&q=80&w=600', category: 'Củ', rating: 4.2 },
-        { id: '6', name: 'Dưa Leo Nhật Bản', price: 32000, image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&q=80&w=600', category: 'Quả', rating: 4.6 },
-        { id: '7', name: 'Xà Lách Thuỷ Canh', price: 40000, image: 'https://images.unsplash.com/photo-1622312683995-103f6952865d?auto=format&fit=crop&q=80&w=600', category: 'Organic', rating: 4.7 },
-        { id: '8', name: 'Bí Ngòi Xanh', price: 38000, image: 'https://images.unsplash.com/photo-1592683792019-354a3e215f7d?auto=format&fit=crop&q=80&w=600', category: 'Quả', rating: 4.5 }
-      ]);
-    }, 800);
-  });
-};
+import { ProductApi } from '../../api';
 
 const ProductListingPage = () => {
+  const { config } = useConfigStore();
   const [products, setProducts] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    fetchProducts().then(data => {
-      setProducts(data);
-      setIsLoading(false);
-    });
+    const loadProducts = async () => {
+      try {
+        const res = await ProductApi.getAll(0, 20);
+        const mappedProducts = res.content.map((item: any) => ({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          image: item.imageUrl,
+          category: item.category,
+          rating: item.rating,
+          isNew: item.isNew
+        }));
+        setProducts(mappedProducts);
+      } catch (error) {
+        console.error("Lỗi khi tải sản phẩm:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    loadProducts();
   }, []);
 
   return (
     <div className="bg-white min-h-screen">
       <Helmet>
-        <title>Sản Phẩm | Nông Sản Sạch The Farm House</title>
-        <meta name="description" content="Khám phá ngay danh sách nông sản sạch đạt tiêu chuẩn cao của chúng tôi." />
+        <title>Sản Phẩm | {config.brandName}</title>
+        <meta name="description" content={config.productSubtitle} />
       </Helmet>
       
       <Breadcrumb items={[
@@ -50,8 +52,8 @@ const ProductListingPage = () => {
       {/* Category Banner */}
       <div className="bg-farm-sand py-16">
         <div className="container mx-auto px-4 text-center">
-          <h1 className="text-4xl font-serif font-bold text-farm-primary-dark mb-4">Cửa Hàng Nông Sản</h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">Chọn lọc từ những trang trại tốt nhất, chúng tôi cam kết mang đến nguồn thực phẩm tươi sạch và an toàn cho bữa ăn gia đình bạn.</p>
+          <h1 className="text-4xl font-serif font-bold text-farm-primary-dark mb-4">{config.productTitle}</h1>
+          <p className="text-gray-600 max-w-2xl mx-auto">{config.productSubtitle}</p>
         </div>
       </div>
 

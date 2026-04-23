@@ -161,12 +161,11 @@ const Home = () => {
             </motion.div>
 
             <h1 className="hero-title text-6xl md:text-7xl font-bold mb-8 text-white leading-[1.1] drop-shadow-2xl">
-              Nông Sản Sạch <br />
-              <span className="text-farm-accent">Cho Cuộc Sống Khoẻ</span>
+              {config.heroTitle}
             </h1>
 
             <p className="hero-desc text-xl text-white/90 mb-10 max-w-xl mx-auto md:mx-0 leading-relaxed font-medium">
-              Khám phá bộ sưu tập nông sản đạt chuẩn VietGAP và GlobalGAP, mang trọn hương vị tươi mới từ những nông trại xanh Việt Nam đến bàn ăn gia đình bạn.
+              {config.heroSubtitle}
             </p>
 
             <div className="hero-btn flex flex-wrap gap-4 justify-center md:justify-start">
@@ -187,7 +186,7 @@ const Home = () => {
               <div className="relative rounded-[36px] overflow-hidden h-[500px] border border-white/10">
                 <img
                   src="https://images.unsplash.com/photo-1615485290382-441e4d0c9cb5?auto=format&fit=crop&q=80&w=1000"
-                  alt="Premium Produce"
+                  alt="Nông sản cao cấp đạt chuẩn VietGAP tại The Farm House"
                   className="w-full h-full object-cover"
                 />
 
@@ -223,8 +222,8 @@ const Home = () => {
         
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-20">
-            <h3 className="text-4xl font-serif font-black text-farm-primary-dark mb-4 tracking-tight uppercase">Quy Trình Thực Tế</h3>
-            <p className="text-gray-500 font-serif italic">Từ mảnh vườn tâm huyết đến bàn ăn ấm cúng</p>
+            <h3 className="text-4xl font-serif font-black text-farm-primary-dark mb-4 tracking-tight uppercase">{config.opsTitle}</h3>
+            <p className="text-gray-500 font-serif italic">{config.opsSubtitle}</p>
             <div className="w-20 h-1 bg-farm-accent mx-auto mt-6 rounded-full"></div>
           </div>
           
@@ -335,18 +334,17 @@ const Home = () => {
   );
 };
 
-const Header = () => {
-  const location = useLocation();
+  const { config } = useConfigStore();
 
   return (
     <header className="sticky top-0 bg-white/95 backdrop-blur-md z-50 shadow-sm border-b border-gray-100">
       <div className="bg-farm-primary-dark text-white/90 text-xs py-2 hidden md:block">
         <div className="container mx-auto px-4 flex justify-between">
           <div className="flex gap-6">
-            <span className="flex items-center gap-2"><Phone size={14} /> Hotline: 1900 6868</span>
-            <span className="flex items-center gap-2"><Mail size={14} /> hotro@thefarmhouse.vn</span>
+            <span className="flex items-center gap-2"><Phone size={14} /> Hotline: {config.contactPhone}</span>
+            <span className="flex items-center gap-2"><Mail size={14} /> {config.contactEmail}</span>
           </div>
-          <div>Giao hàng miễn phí cho đơn từ 500.000đ</div>
+          <div>{config.shippingPolicy}</div>
         </div>
       </div>
 
@@ -355,7 +353,7 @@ const Header = () => {
           <Link to="/" className="flex items-center gap-2">
             <Leaf size={32} className="text-farm-primary" fill="currentColor" fillOpacity={0.2} />
             <span className="font-serif font-bold text-2xl uppercase tracking-tight text-farm-primary-dark">
-              The Farm
+              {config.brandName}
             </span>
           </Link>
         </div>
@@ -398,29 +396,30 @@ const Header = () => {
   );
 };
 
-const Footer = () => (
-  <footer className="relative text-white/80 pt-20 pb-8 rounded-t-[40px] mt-20 overflow-hidden">
-    {/* Background Pattern */}
-    <div className="absolute inset-0 bg-farm-primary-dark">
-      <div className="absolute inset-0 opacity-5" style={{
-        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-        backgroundSize: '60px 60px'
-      }}></div>
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-farm-primary-dark/20 to-transparent"></div>
-    </div>
+  const { config } = useConfigStore();
+  return (
+    <footer className="relative text-white/80 pt-20 pb-8 rounded-t-[40px] mt-20 overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 bg-farm-primary-dark">
+        <div className="absolute inset-0 opacity-5" style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          backgroundSize: '60px 60px'
+        }}></div>
+        {/* Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-farm-primary-dark/20 to-transparent"></div>
+      </div>
 
-    {/* Content */}
-    <div className="relative z-10">
-      <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
-        <div className="md:col-span-3">
-          <Link to="/" className="flex items-center gap-2 mb-6">
-            <Leaf size={32} className="text-white" fill="currentColor" fillOpacity={0.2} />
-            <span className="font-serif font-bold text-2xl uppercase tracking-tight text-white">
-              The Farm
-            </span>
-          </Link>
-          <p className="mb-6 max-w-sm leading-relaxed">Tiên phong mang đến hệ sinh thái thực phẩm sạch, minh bạch nguồn gốc và tốt cho sức khoẻ gia đình bạn.</p>
+      {/* Content */}
+      <div className="relative z-10">
+        <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
+          <div className="md:col-span-3">
+            <Link to="/" className="flex items-center gap-2 mb-6">
+              <Leaf size={32} className="text-white" fill="currentColor" fillOpacity={0.2} />
+              <span className="font-serif font-bold text-2xl uppercase tracking-tight text-white">
+                {config.brandName}
+              </span>
+            </Link>
+            <p className="mb-6 max-w-sm leading-relaxed">{config.aboutUs || "Tiên phong mang đến hệ sinh thái thực phẩm sạch, minh bạch nguồn gốc và tốt cho sức khoẻ gia đình bạn."}</p>
           <div className="flex gap-4">
             <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-farm-accent transition-colors cursor-pointer text-sm font-bold shadow-lg">Fb</div>
             <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-farm-accent transition-colors cursor-pointer text-sm font-bold shadow-lg">Ig</div>
@@ -443,19 +442,19 @@ const Footer = () => (
           <ul className="space-y-4 text-sm">
             <li className="flex items-start gap-3">
               <Phone size={18} className="text-farm-accent mt-0.5 flex-shrink-0" />
-              <a href="tel:0907635105" className="hover:text-farm-accent transition-colors">0907 635 105</a>
+              <a href={`tel:${config.contactPhone}`} className="hover:text-farm-accent transition-colors">{config.contactPhone}</a>
             </li>
             <li className="flex items-start gap-3">
               <Mail size={18} className="text-farm-accent mt-0.5 flex-shrink-0" />
-              <a href="mailto:cskh@thefarmhouse.vn" className="hover:text-farm-accent transition-colors break-all">cskh@thefarmhouse.vn</a>
+              <a href={`mailto:${config.contactEmail}`} className="hover:text-farm-accent transition-colors break-all">{config.contactEmail}</a>
             </li>
             <li className="flex items-start gap-3">
               <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center mt-0.5 flex-shrink-0 text-xs">📍</div>
-              <span>76 Đường số 7, Khu phố 5, Bình Trưng, TP HCM</span>
+              <span>{config.contactAddress}</span>
             </li>
             <li className="flex items-start gap-3">
               <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center mt-0.5 flex-shrink-0 text-xs">🕐</div>
-              <span>Thứ 2 - Chủ nhật: 7:00 - 21:00</span>
+              <span>{config.workingHours}</span>
             </li>
           </ul>
         </div>
@@ -464,6 +463,7 @@ const Footer = () => (
           <h3 className="text-white font-serif text-xl mb-6">Bản Đồ</h3>
           <div className="rounded-lg overflow-hidden border-2 border-white/20 shadow-lg h-48">
             <iframe
+              title="Bản đồ địa chỉ The Farm House tại TP.HCM"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.4520340990916!2d106.76832!3d10.801698!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317529f9f5f5f5f5%3A0x1234567890abcdef!2s76%20Duong%20so%207%2C%20Binh%20Trung%2C%20Ho%20Chi%20Minh%20City!5e0!3m2!1svi!2svn!4v1234567890"
               width="100%"
               height="100%"
@@ -479,8 +479,8 @@ const Footer = () => (
       {/* Newsletter Section */}
       <div className="container mx-auto px-4 py-12 border-t border-white/10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         <div>
-          <h3 className="text-white font-serif text-2xl mb-4">Đăng Ký Nhận Tin Tức</h3>
-          <p className="text-white/70 mb-6">Nhận ngay <span className="text-farm-accent font-bold">Voucher 100K</span> cho đơn hàng đầu tiên khi đăng ký nhận bản tin từ The Farm House.</p>
+          <h3 className="text-white font-serif text-2xl mb-4">{config.newsletterTitle}</h3>
+          <p className="text-white/70 mb-6">{config.newsletterSubtitle}</p>
         </div>
         <div className="flex max-w-md shadow-lg rounded-lg overflow-hidden border border-white/20">
           <input type="email" placeholder="Nhập địa chỉ email..." className="flex-1 bg-white/10 border-none px-4 py-3 outline-none text-white placeholder-white/50 focus:bg-white/20 transition-colors" />
@@ -489,7 +489,7 @@ const Footer = () => (
       </div>
 
       <div className="container mx-auto px-4 py-6 border-t border-white/10 text-sm text-center md:flex justify-between items-center">
-        <p>© 2026 The Farm House. Giao diện Micro Frontend GSAP.</p>
+        <p>{config.footerText || "© 2026 The Farm House. Giao diện Micro Frontend GSAP."}</p>
         <div className="flex justify-center gap-6 mt-4 md:mt-0">
           <Link to="#" className="hover:text-white transition-colors">Bảo mật</Link>
           <Link to="#" className="hover:text-white transition-colors">Điều khoản</Link>
@@ -506,20 +506,32 @@ const Footer = () => (
   </footer>
 );
 
+import { useConfigStore } from './shared/store/useConfigStore';
+
 const App = () => {
   const [isAuthOpen, setIsAuthOpen] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(true);
+  const { config, fetchConfig } = useConfigStore();
+
+  React.useEffect(() => {
+    const initApp = async () => {
+      await fetchConfig();
+      // Keep loading screen for at least 1s for effect
+      setTimeout(() => setIsLoading(false), 1000);
+    };
+    initApp();
+  }, [fetchConfig]);
 
   return (
     <>
       <AnimatePresence>
-        {isLoading && <GlobalLoading onFinished={() => setIsLoading(false)} />}
+        {isLoading && <GlobalLoading onFinished={() => {}} />}
       </AnimatePresence>
 
       <div className={`flex flex-col min-h-screen transition-opacity duration-1000 ${isLoading ? 'opacity-0' : 'opacity-100'}`}>
         <Helmet>
-          <title>The Farm House | Tinh Hoa Nông Sản Việt</title>
-          <meta name="description" content="Trải nghiệm mua sắm nông sản sạch, đạt chuẩn VietGAP với hệ thống giao diện Micro Frontend chuyên nghiệp." />
+          <title>{config.brandName} | Tinh Hoa Nông Sản Việt</title>
+          <meta name="description" content={config.aboutUs || "Trải nghiệm mua sắm nông sản sạch, đạt chuẩn VietGAP với hệ thống giao diện Micro Frontend chuyên nghiệp."} />
         </Helmet>
 
         {/* Click listener wrapper */}
